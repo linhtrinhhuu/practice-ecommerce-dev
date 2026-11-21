@@ -11,6 +11,7 @@ test.describe("Verify product detail page", async () => {
         const data = productData.PRODUCT_001;
 
         await test.step("Step 1: Verify các thông tin của sản phẩm", async () => {
+            await productPage.verifyProductImageIsLoaded();
             await productPage.verifyProductName(data.productName);
             await productPage.verifyOriginalPrice(data.originalPrice);
             await productPage.verifyCurrentPrice(data.currentPrice);

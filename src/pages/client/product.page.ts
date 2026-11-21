@@ -3,6 +3,7 @@ import { ClientBasePage } from "./client-base.page";
 
 export class ProductPage extends ClientBasePage {
     productURL: string;
+    productImage: Locator;
     productName: Locator;
     originalPrice: Locator;
     currentPrice: Locator;
@@ -28,6 +29,7 @@ export class ProductPage extends ClientBasePage {
     constructor(page: Page) {
         super(page);
         this.productURL = 'https://e-commerce-dev.hoctest.com/product';
+        this.productImage = page.locator('.wp-post-image');
         this.productName = page.getByRole('heading', { level: 1 });
         this.originalPrice = page.locator('.summary').locator('.screen-reader-text').filter({ hasText: 'Original price was' });
         this.currentPrice = page.locator('.summary').locator('.screen-reader-text').filter({ hasText: 'Current price is' });
@@ -53,6 +55,16 @@ export class ProductPage extends ClientBasePage {
 
     async go(path: string) {
         await this.page.goto(`${this.productURL}${path}`);
+    }
+
+    async verifyProductImageIsLoaded() {
+        // Verify image locator is visible
+        await expect(this.productImage).toBeVisible();
+
+        // Verify image is loaded and image width > 0
+        await expect.poll(async () => {
+            return await this.productImage.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0);
+        }).toBe(true);
     }
 
     async verifyProductName(productName: string) {
