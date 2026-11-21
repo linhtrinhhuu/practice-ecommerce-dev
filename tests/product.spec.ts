@@ -39,7 +39,15 @@ test.describe("Verify product detail page", async () => {
             await productPage.clickReviewTab();
         });
 
-        await test.step("Step 2: Thực hiện viết Review", async () => {
+        await test.step("Step 2: Verify các nội dung trong tab Reviews", async () => {
+            // Verify chưa có review nào
+            await productPage.verifyNoReview(data.noReviewText);
+
+            // Hiển thị đủ các fields của review
+            await productPage.verifyReviewFieldsAreVisible();
+        });
+
+        await test.step("Step 3: Thực hiện viết Review", async () => {
             await productPage.chooseRating(data.review.star);
             await productPage.fillReviewContent(`${data.review.content} ${randomText}`);
             await productPage.fillAuthorName(data.review.authorName);
@@ -49,16 +57,16 @@ test.describe("Verify product detail page", async () => {
             reviewContext.reviewID = await productPage.getLastReviewID();
         });
 
-        await test.step("Step 3: Verify thông tin review hiển thị trên trang sản phẩm", async () => {
-            await productPage.verifyWaitingApprovalMsgVisibleOnNewestReview(`${data.review.content} ${randomText}`); 
+        await test.step("Step 4: Verify thông tin review hiển thị trên trang sản phẩm", async () => {
+            await productPage.verifyWaitingApprovalMsgVisibleOnNewestReview(`${data.review.content} ${randomText}`);
         });
 
-        await test.step("Step 4: Refresh page và verify review vẫn hiển thị", async () => {
+        await test.step("Step 5: Refresh page và verify review vẫn hiển thị", async () => {
             await productPage.page.reload();
             await productPage.verifyWaitingApprovalMsgVisibleOnNewestReview(`${data.review.content} ${randomText}`);
         });
 
-        await test.step("Step 5: Mở trình duyệt khác và verify review không hiển thị", async () => {
+        await test.step("Step 6: Mở trình duyệt khác và verify review không hiển thị", async () => {
             await incognitoPage.go(data.path);
             await incognitoPage.verifyNoReview(data.noReviewText);
         });

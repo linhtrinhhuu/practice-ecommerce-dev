@@ -110,6 +110,43 @@ export class ProductPage extends ClientBasePage {
         await expect(noReviewLabel).toBe(reviewText);
     }
 
+    async verifyRatingIsVisible() {
+        await expect(this.ratingOneSelection).toBeVisible();
+        await expect(this.ratingTwoSelection).toBeVisible();
+        await expect(this.ratingThreeSelection).toBeVisible();
+        await expect(this.ratingFourSelection).toBeVisible();
+        await expect(this.ratingFiveSelection).toBeVisible();
+    }
+
+    async verifyReviewContentTextboxIsVisible() {
+        await expect(this.reviewContentTextbox).toBeVisible();
+    }
+
+    async verifyReviewNameTextboxIsVisible() {
+        await expect(this.reviewNameTextbox).toBeVisible();
+    }
+
+    async verifyReviewEmailTextboxIsVisible() {
+        await expect(this.reviewEmailTextbox).toBeVisible();
+    }
+
+    async verifySaveReviewInfoCheckboxIsVisible() {
+        await expect(this.saveReviewInfoCheckbox).toBeVisible();
+    }
+
+    async verifySubmitReviewButtonIsEnabled() {
+        await expect(this.reviewSubmitButton).toBeVisible();
+    }
+
+    async verifyReviewFieldsAreVisible() {
+        await this.verifyRatingIsVisible();
+        await this.verifyReviewContentTextboxIsVisible();
+        await this.verifyReviewNameTextboxIsVisible();
+        await this.verifyReviewEmailTextboxIsVisible();
+        await this.verifySaveReviewInfoCheckboxIsVisible();
+        await this.verifySubmitReviewButtonIsEnabled();
+    }
+
     async chooseRating(star: number) {
         if (star === 1) {
             await this.ratingOneSelection.check();
@@ -147,7 +184,7 @@ export class ProductPage extends ClientBasePage {
     async verifyWaitingApprovalMsgVisibleOnNewestReview(contentExpected: string) {
         const contentLabelReceived = await this.reviewContentLabel.innerText();
         await expect(contentLabelReceived).toBe(contentExpected);
-        await expect(this.reviewWaitingApprovalText).toBeVisible;
+        await expect(this.reviewWaitingApprovalText).toBeVisible();
     }
 
     async getLastReviewID() {

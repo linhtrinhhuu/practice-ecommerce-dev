@@ -89,9 +89,7 @@ export class ClientBasePage {
 
     async verifyCartSubtotalAmount(quantity: number, price: number) {
         await this.hoverOnCartIcon();
-        console.log(`cartSubTotal: ${await this.cartSubtotal.innerText()}`);
         const cartSubtotalNum = await this.parsePriceToNumber(await this.cartSubtotal.innerText());
-        console.log(`cartSubtotalNum: ${cartSubtotalNum}`);
         const cartSubtotalExpected = quantity * price;
         await expect(cartSubtotalNum).toBe(cartSubtotalExpected);
     }

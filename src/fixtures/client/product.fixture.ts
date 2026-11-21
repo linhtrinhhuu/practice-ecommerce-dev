@@ -23,7 +23,6 @@ export const test = base.extend<ProductFixtures>({
         await use(context);
 
         //Teardown
-        console.log("Giá trị reviewContext.reviewID trước khi teardown là: [", context.reviewID, "]");
         // Nếu không có reviewID thì sẽ không thực hiện các bước xóa review
         if (!context.reviewID || context.reviewID === '') {
             return;
