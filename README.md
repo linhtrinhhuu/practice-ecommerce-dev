@@ -12,4 +12,5 @@ Dự án này sử dụng các biến môi trường để bảo mật thông ti
 ```env
 ADMIN_USER=dien_tai_khoan_admin_cua_ban_vao_day
 ADMIN_PASS=dien_mat_khau_admin_cua_ban_vao_day
+BASE_URL=https://ecom-dev.thuchanhtest.com
 ```

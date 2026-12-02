@@ -1,12 +1,14 @@
+import { ENV } from '../config/env';
+
 const commonData = {
-    adminURL: 'https://e-commerce-dev.hoctest.com/wp-admin/'
+    adminURL: `${ENV.BASE_URL}/wp-admin/`
 }
 
 export const authenticateData = {
     AUTH_001: {
-        registerLink: 'https://e-commerce-dev.hoctest.com/wp-login.php?action=register',
-        lostPasswordLink: 'https://e-commerce-dev.hoctest.com/wp-login.php?action=lostpassword',
-        goToEcommerceDevLink: 'https://e-commerce-dev.hoctest.com/'
+        registerLink: `${ENV.BASE_URL}/wp-login.php?action=register`,
+        lostPasswordLink: `${ENV.BASE_URL}/wp-login.php?action=lostpassword`,
+        goToEcommerceDevLink: `${ENV.BASE_URL}`
     },
     AUTH_002: {
         ...commonData
@@ -17,6 +19,6 @@ export const authenticateData = {
             username: 'nonExistentUsername',
             password: 'landrover90'
         },
-        lostPasswordLink: 'https://e-commerce-dev.hoctest.com/wp-login.php?action=lostpassword'
+        lostPasswordLink: `${ENV.BASE_URL}/wp-login.php?action=lostpassword`
     }
 }

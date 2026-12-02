@@ -2,6 +2,7 @@ import { expect, Locator, Page } from "@playwright/test";
 import { AdminBasePage } from "./admin-base.page";
 import { AdminNewProductPage } from "./admin-new-product.page";
 import { parsePriceToNumber } from '../../utils/helpers';
+import { ENV } from "../../config/env";
 
 export class AdminProductListPage extends AdminBasePage {
     productListURL: string;
@@ -12,7 +13,7 @@ export class AdminProductListPage extends AdminBasePage {
 
     constructor(page: Page) {
         super(page);
-        this.productListURL = 'https://e-commerce-dev.hoctest.com/wp-admin/edit.php?post_type=product';
+        this.productListURL = `${ENV.BASE_URL}/wp-admin/edit.php?post_type=product`;
         this.addNewProductButton = page.locator('#wpbody').getByRole('link', { name: 'Add new product' });
         this.bulkActionCombobox = page.getByRole('combobox', { name: 'Select bulk action' }).first();
         this.applyActionsButton = page.getByRole('button', { name: 'Apply' }).first();

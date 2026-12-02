@@ -1,6 +1,7 @@
 import { expect, Locator, Page } from "@playwright/test";
 import { ClientBasePage } from "./client-base.page";
 import { parsePriceToNumber } from '../../utils/helpers';
+import { ENV } from "../../config/env";
 
 export class ProductPage extends ClientBasePage {
     productURL: string;
@@ -30,7 +31,7 @@ export class ProductPage extends ClientBasePage {
 
     constructor(page: Page) {
         super(page);
-        this.productURL = 'https://e-commerce-dev.hoctest.com/product';
+        this.productURL = `${ENV.BASE_URL}/product`;
         this.productImage = page.locator('.wp-post-image');
         this.productName = page.getByRole('heading', { level: 1 });
         this.originalPrice = page.locator('.summary').locator('.screen-reader-text').filter({ hasText: 'Original price was' });

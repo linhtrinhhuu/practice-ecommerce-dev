@@ -1,6 +1,7 @@
 import { expect, Locator, Page } from "@playwright/test";
 import { AdminBasePage } from "./admin-base.page"
 import { AdminDashboardPage } from "./admin-dashboard.page";
+import { ENV } from '../../config/env';
 
 export class AdminLoginPage extends AdminBasePage {
     loginURL: string;
@@ -16,7 +17,7 @@ export class AdminLoginPage extends AdminBasePage {
 
     constructor(page: Page) {
         super(page);
-        this.loginURL = 'https://e-commerce-dev.hoctest.com/wp-login.php';
+        this.loginURL = `${ENV.BASE_URL}/wp-login.php`;
         this.usernameTextbox = page.getByRole('textbox', { name: 'Username or Email Address' });
         this.passwordTextbox = page.getByRole('textbox', { name: 'Password' });
         this.loginButton = page.getByRole('button', { name: 'Log In' });

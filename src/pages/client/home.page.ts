@@ -1,12 +1,13 @@
 import { expect, Locator, Page } from "@playwright/test";
 import { ClientBasePage } from "./client-base.page";
+import { ENV } from "../../config/env";
 
-export class HomePage extends ClientBasePage{
+export class HomePage extends ClientBasePage {
     homeURL: string;
 
     constructor(page: Page) {
         super(page);
-        this.homeURL = "https://e-commerce-dev.hoctest.com/";
+        this.homeURL = `${ENV.BASE_URL}`;
     }
 
     async go() {
