@@ -10,7 +10,7 @@ export class AdminBasePage {
     constructor(page: Page) {
         this.page = page;
         this.productMenu = page.locator('#menu-posts-product');
-        this.productReviewMenu = page.locator('#menu-posts-product').getByRole('link', { name: 'Reviews' });
+        this.productReviewMenu = this.productMenu.getByRole('link', { name: 'Reviews' });
         this.usernameLabel = page.locator('.display-name').first();
     }
 
@@ -18,4 +18,6 @@ export class AdminBasePage {
         const usernameLabelText = await this.usernameLabel.innerText();
         return usernameLabelText;
     }
+
+    
 }

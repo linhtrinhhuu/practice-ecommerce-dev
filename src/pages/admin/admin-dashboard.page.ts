@@ -1,5 +1,6 @@
 import { expect, Locator, Page } from "@playwright/test";
 import { AdminBasePage } from "./admin-base.page";
+import { AdminProductListPage } from "./admin-product-list.page";
 
 export class AdminDashboardPage extends AdminBasePage {
     dashboardHeading: Locator;
@@ -21,5 +22,11 @@ export class AdminDashboardPage extends AdminBasePage {
         await expect(this.atAGlanceHeading).toBeVisible();
         await expect(this.activityHeading).toBeVisible();
         await expect(this.wpEventAndNewsHeading).toBeVisible();
+    }
+
+    async clickProductMenu(): Promise<AdminProductListPage> {
+        await this.productMenu.click();
+
+        return new AdminProductListPage(this.page);
     }
 }

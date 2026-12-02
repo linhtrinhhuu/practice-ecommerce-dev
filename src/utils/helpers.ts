@@ -6,3 +6,10 @@ export function getRandomWord(length: number = 8): string {
   }
   return `test_${result}`;
 }
+
+export function parsePriceToNumber(priceString: string) {
+  const cleanPriceStr = parseFloat(
+    priceString.replace(/,/g, '').replace(/[^\d.]/g, '')
+  );
+  return Number(cleanPriceStr);
+}

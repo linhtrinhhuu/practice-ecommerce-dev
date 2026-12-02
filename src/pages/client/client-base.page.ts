@@ -1,4 +1,5 @@
 import { expect, Locator, Page } from "@playwright/test";
+import { parsePriceToNumber } from '../../utils/helpers';
 
 export class ClientBasePage {
     page: Page;
@@ -71,13 +72,6 @@ export class ClientBasePage {
         await expect(resultItemNumber).toBe(resultNumber);
     }
 
-    async parsePriceToNumber(priceString: string) {
-        const cleanPriceStr = parseFloat(
-            priceString.replace(/,/g, '').replace(/[^\d.]/g, '')
-        );
-        return Number(cleanPriceStr);
-    }
-
     async verifyCartCounter(quantity: number) {
         const cartCounterNum = Number(await this.cartCounter.textContent());
         await expect(cartCounterNum).toBe(quantity);
@@ -89,7 +83,7 @@ export class ClientBasePage {
 
     async verifyCartSubtotalAmount(quantity: number, price: number) {
         await this.hoverOnCartIcon();
-        const cartSubtotalNum = await this.parsePriceToNumber(await this.cartSubtotal.innerText());
+        const cartSubtotalNum = await parsePriceToNumber(await this.cartSubtotal.innerText());
         const cartSubtotalExpected = quantity * price;
         await expect(cartSubtotalNum).toBe(cartSubtotalExpected);
     }

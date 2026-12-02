@@ -1,5 +1,6 @@
 import { expect, Locator, Page } from "@playwright/test";
 import { ClientBasePage } from "./client-base.page";
+import { parsePriceToNumber } from '../../utils/helpers';
 
 export class ProductPage extends ClientBasePage {
     productURL: string;
@@ -10,6 +11,7 @@ export class ProductPage extends ClientBasePage {
     productShortDesc: Locator;
     productQuantityTextbox: Locator;
     addToCartBtn: Locator;
+    productFullDescContent: Locator;
     reviewTab: Locator;
     noReviewLabel: Locator;
     ratingOneSelection: Locator;
@@ -36,6 +38,7 @@ export class ProductPage extends ClientBasePage {
         this.productShortDesc = page.locator('.woocommerce-product-details__short-description');
         this.productQuantityTextbox = page.getByRole('spinbutton', { name: 'Product quantity' });
         this.addToCartBtn = page.locator('.summary').getByRole('button', { name: "Add to cart" });
+        this.productFullDescContent = page.locator('#tab-description');
         this.reviewTab = page.getByRole('tab', { name: 'Reviews' });
         this.noReviewLabel = page.locator('.woocommerce-noreviews');
         this.ratingOneSelection = page.getByRole('radio', { name: '1 of 5 stars' });
@@ -73,12 +76,12 @@ export class ProductPage extends ClientBasePage {
     }
 
     async verifyOriginalPrice(originalPrice: number) {
-        const originalPriceNum = await this.parsePriceToNumber((await this.originalPrice.textContent())!);
+        const originalPriceNum = await parsePriceToNumber((await this.originalPrice.textContent())!);
         await expect(originalPriceNum).toBe(originalPrice);
     }
 
     async verifyCurrentPrice(currentPrice: number) {
-        const currentPriceNum = await this.parsePriceToNumber((await this.currentPrice.textContent())!);
+        const currentPriceNum = await parsePriceToNumber((await this.currentPrice.textContent())!);
         await expect(currentPriceNum).toBe(currentPrice);
     }
 
@@ -89,6 +92,11 @@ export class ProductPage extends ClientBasePage {
 
     async verifyAddToCartBtnEnabled() {
         await expect(this.addToCartBtn).toBeEnabled();
+    }
+
+    async verifyProductFullDescContent(expectedDesc: string) {
+        const descContent = await this.productFullDescContent.innerText();
+        await expect(descContent).toBe(expectedDesc);
     }
 
     async addProductToCartByQuantity(quantity: number) {
@@ -190,6 +198,13 @@ export class ProductPage extends ClientBasePage {
     async getLastReviewID() {
         const reviewID = (await this.lastReviewContainer.getAttribute('id'))?.replace('comment-', '');
         return reviewID || '';
+    }
+
+    async verifyCreatedProduct(productName: string, productFullDesc: string, originalPrice: number, currentPrice: number) {
+        await this.verifyProductName(productName);
+        await this.verifyProductFullDescContent(productFullDesc);
+        await this.verifyOriginalPrice(originalPrice);
+        await this.verifyCurrentPrice(currentPrice);
     }
 }
 
