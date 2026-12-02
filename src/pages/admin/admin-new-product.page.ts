@@ -1097,6 +1097,14 @@ export class AdminNewProductPage extends AdminBasePage {
         } else if (productType === 'Variable') {
             await this.selectVariableProductType();
         }
+
+        // Kiểm tra xem khối Publish có đang expand ko. Nếu không thì click expand
+        const isExpanded = await this.publishShowHideButton.getAttribute('aria-expanded');
+        if (isExpanded === 'false') {
+            await this.publishShowHideButton.click();
+            await expect(this.publishShowHideButton).toHaveAttribute('aria-expanded', 'true');
+        }
+
         // Note: Đoạn ấn nút Publish này tôi bị flaky. Lúc ấn được lúc không khi chạy test ở nút Play trên giao diện Visio. 
         // Tôi đã thử debug hoặc chạy test ở terminal nhưng đều Pass. 
         // Tôi cũng đã bật Trace View ở Playwright Extension nhưng đều Pass. 
